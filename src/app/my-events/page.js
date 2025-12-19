@@ -20,7 +20,7 @@ const MyEvents = () => {
     const fetchEvents = async () => {
       try {
         const res = await fetch(
-          `https://event-managment-serrver.vercel.app/my-events?email=${encodeURIComponent(
+          `${process.env.NEXT_PUBLIC_API_URL}/my-events?email=${encodeURIComponent(
             userEmail
           )}`
         );
@@ -55,7 +55,7 @@ const MyEvents = () => {
     if (result.isConfirmed) {
       try {
         const res = await fetch(
-          `https://event-managment-serrver.vercel.app/events/${id}`,
+          `${process.env.NEXT_PUBLIC_API_URL}/events/${id}`,
           {
             method: "DELETE",
           }
@@ -152,23 +152,22 @@ const MyEvents = () => {
                     <td className="px-4 py-3 text-gray-700">
                       {event?.date
                         ? (() => {
-                            const d = new Date(event.date);
-                            return `${d
-                              .getDate()
-                              .toString()
-                              .padStart(2, "0")}-${(d.getMonth() + 1)
+                          const d = new Date(event.date);
+                          return `${d
+                            .getDate()
+                            .toString()
+                            .padStart(2, "0")}-${(d.getMonth() + 1)
                               .toString()
                               .padStart(2, "0")}-${d.getFullYear()}`;
-                          })()
+                        })()
                         : "No date available"}
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`px-2 py-1 w-max text-sm font-medium rounded-full ${
-                          new Date(event.date) > currentDate
-                            ? "bg-green-200 text-green-800"
-                            : "bg-gray-200 text-gray-800"
-                        }`}
+                        className={`px-2 py-1 w-max text-sm font-medium rounded-full ${new Date(event.date) > currentDate
+                          ? "bg-green-200 text-green-800"
+                          : "bg-gray-200 text-gray-800"
+                          }`}
                       >
                         {new Date(event.date) > currentDate
                           ? "Upcoming"
@@ -227,22 +226,21 @@ const MyEvents = () => {
                     <span className="font-medium">Date:</span>{" "}
                     {event?.date
                       ? (() => {
-                          const d = new Date(event.date);
-                          return `${d.getDate().toString().padStart(2, "0")}-${(
-                            d.getMonth() + 1
-                          )
-                            .toString()
-                            .padStart(2, "0")}-${d.getFullYear()}`;
-                        })()
+                        const d = new Date(event.date);
+                        return `${d.getDate().toString().padStart(2, "0")}-${(
+                          d.getMonth() + 1
+                        )
+                          .toString()
+                          .padStart(2, "0")}-${d.getFullYear()}`;
+                      })()
                       : "No date available"}
                   </p>
 
                   <span
-                    className={`px-2 py-1 w-max text-sm font-medium rounded-full ${
-                      new Date(event.date) > currentDate
-                        ? "bg-green-200 text-green-800"
-                        : "bg-gray-200 text-gray-800"
-                    }`}
+                    className={`px-2 py-1 w-max text-sm font-medium rounded-full ${new Date(event.date) > currentDate
+                      ? "bg-green-200 text-green-800"
+                      : "bg-gray-200 text-gray-800"
+                      }`}
                   >
                     {new Date(event.date) > currentDate
                       ? "Upcoming"

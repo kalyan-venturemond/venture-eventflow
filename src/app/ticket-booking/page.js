@@ -20,7 +20,7 @@ const MyBookingsPage = () => {
     const fetchEvents = async () => {
       try {
         const res = await fetch(
-          `https://event-managment-serrver.vercel.app/booking?email=${encodeURIComponent(userEmail)}`
+          `${process.env.NEXT_PUBLIC_API_URL}/booking?email=${encodeURIComponent(userEmail)}`
         );
         const data = await res.json();
         setEvents(data);
@@ -53,7 +53,7 @@ const MyBookingsPage = () => {
 
     if (result.isConfirmed) {
       try {
-        const res = await fetch(`https://event-managment-serrver.vercel.app/booking/${id}`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/booking/${id}`, {
           method: "DELETE",
         });
 
@@ -144,11 +144,10 @@ const MyBookingsPage = () => {
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`px-2 py-1 w-max text-sm font-medium rounded-full ${
-                          new Date(event.eventDate) > currentDate
-                            ? "bg-green-200 text-green-800"
-                            : "bg-gray-200 text-gray-800"
-                        }`}
+                        className={`px-2 py-1 w-max text-sm font-medium rounded-full ${new Date(event.eventDate) > currentDate
+                          ? "bg-green-200 text-green-800"
+                          : "bg-gray-200 text-gray-800"
+                          }`}
                       >
                         {new Date(event.eventDate) > currentDate
                           ? "Upcoming"
@@ -199,11 +198,10 @@ const MyBookingsPage = () => {
                     Date: {new Date(event.eventDate).toLocaleDateString()}
                   </p>
                   <span
-                    className={`px-2 py-1 w-max text-sm font-medium rounded-full ${
-                      new Date(event.eventDate) > currentDate
-                        ? "bg-green-200 text-green-800"
-                        : "bg-gray-200 text-gray-800"
-                    }`}
+                    className={`px-2 py-1 w-max text-sm font-medium rounded-full ${new Date(event.eventDate) > currentDate
+                      ? "bg-green-200 text-green-800"
+                      : "bg-gray-200 text-gray-800"
+                      }`}
                   >
                     {new Date(event.eventDate) > currentDate
                       ? "Upcoming"

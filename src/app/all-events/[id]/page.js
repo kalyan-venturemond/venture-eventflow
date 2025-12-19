@@ -12,13 +12,13 @@ const EventDetails = () => {
   const { id } = useParams();
   const [event, setEvent] = useState(null);
   const currentDate = new Date();
-  const {user} = useClerk();
+  const { user } = useClerk();
 
   useEffect(() => {
     const fetchEvent = async () => {
       try {
         const res = await fetch(
-          `https://event-managment-serrver.vercel.app/events/${id}`
+          `${process.env.NEXT_PUBLIC_API_URL}/events/${id}`
         );
         const data = await res.json();
         setEvent(data);
@@ -44,12 +44,12 @@ const EventDetails = () => {
       startTime: event.startTime,
       endTime: event.endTime,
       price: event.price,
-      userEmail: user?.primaryEmailAddress?.emailAddress, 
+      userEmail: user?.primaryEmailAddress?.emailAddress,
     };
 
     try {
       const res = await fetch(
-        "https://event-managment-serrver.vercel.app/booking-ticket",
+        `${process.env.NEXT_PUBLIC_API_URL}/booking-ticket`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -182,11 +182,10 @@ const EventDetails = () => {
           {/* STATUS & BOOK BUTTON */}
           <div className="mt-4 flex justify-between items-center">
             <span
-              className={`px-4 py-2 w-max text-sm font-semibold rounded-full ${
-                eventDate > currentDate
-                  ? "bg-green-200 text-green-800"
-                  : "bg-gray-200 text-gray-800"
-              }`}
+              className={`px-4 py-2 w-max text-sm font-semibold rounded-full ${eventDate > currentDate
+                ? "bg-green-200 text-green-800"
+                : "bg-gray-200 text-gray-800"
+                }`}
             >
               {eventDate > currentDate ? "Upcoming" : "Completed"}
             </span>
@@ -194,11 +193,10 @@ const EventDetails = () => {
             <button
               onClick={handleBookingSubmit}
               disabled={eventDate <= currentDate}
-              className={`px-6 py-3 rounded-xl font-medium shadow-md text-white transition cursor-pointer ${
-                eventDate > currentDate
-                  ? "bg-[#006aa9] hover:bg-[#0092b8]"
-                  : "bg-gray-400 cursor-not-allowed"
-              }`}
+              className={`px-6 py-3 rounded-xl font-medium shadow-md text-white transition cursor-pointer ${eventDate > currentDate
+                ? "bg-[#006aa9] hover:bg-[#0092b8]"
+                : "bg-gray-400 cursor-not-allowed"
+                }`}
             >
               {eventDate > currentDate ? "Book Ticket" : "Completed"}
             </button>

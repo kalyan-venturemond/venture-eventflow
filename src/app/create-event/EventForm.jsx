@@ -20,13 +20,14 @@ const EventForm = () => {
   const [eventDate, setEventDate] = useState(null);
 
   const onSubmit = async (data) => {
+    console.log("DEBUG: API URL is", process.env.NEXT_PUBLIC_API_URL);
     if (!eventDate) {
       Swal.fire("Error", "Please select a valid date!", "error");
       return;
     }
 
     data.date = eventDate.toISOString();
-    
+
     const result = await Swal.fire({
       title: "Are you sure?",
       text: "Do you want to add this event?",
@@ -38,7 +39,7 @@ const EventForm = () => {
 
     if (!result.isConfirmed) return;
 
-    fetch("https://event-managment-serrver.vercel.app/events", {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/events`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),

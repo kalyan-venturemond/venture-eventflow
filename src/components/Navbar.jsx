@@ -41,7 +41,7 @@ export default function Navbar() {
           };
 
           try {
-            await fetch("https://event-managment-serrver.vercel.app/users", {
+            await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(userData),
@@ -98,11 +98,10 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium transition-all ${
-                  active
+                className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium transition-all ${active
                     ? "bg-linear-to-r from-sky-600 to-cyan-500 text-white shadow"
                     : "text-gray-700 hover:bg-cyan-100/40 hover:text-sky-600"
-                }`}
+                  }`}
               >
                 {link.icon}
                 {link.label}
@@ -117,11 +116,10 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium transition-all ${
-                    active
+                  className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium transition-all ${active
                       ? "bg-linear-to-r from-sky-600 to-cyan-500 text-white shadow"
                       : "text-gray-700 hover:bg-cyan-100/40 hover:text-sky-600"
-                  }`}
+                    }`}
                 >
                   {link.icon}
                   {link.label}
@@ -187,11 +185,10 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium transition-all ${
-                    active
+                  className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium transition-all ${active
                       ? "bg-linear-to-r from-sky-600 to-cyan-500 text-white shadow"
                       : "text-gray-700 hover:bg-cyan-100/40 hover:text-sky-600"
-                  }`}
+                    }`}
                 >
                   {link.icon}
                   {link.label}
@@ -207,11 +204,10 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium transition-all ${
-                      active
+                    className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium transition-all ${active
                         ? "bg-linear-to-r from-sky-600 to-cyan-500 text-white shadow"
                         : "text-gray-700 hover:bg-cyan-100/40 hover:text-sky-600"
-                    }`}
+                      }`}
                   >
                     {link.icon}
                     {link.label}
